@@ -41,21 +41,26 @@ export default function OverviewView({ state, loading, onNavigate }) {
   return (
     <div className="space-y-5">
       {isEmptyStore && (
-        <div className="rounded-lg border border-border-strong bg-surface p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-sm font-semibold text-text">No data yet</h2>
-            <p className="text-xs text-muted mt-0.5">
-              No synthetic events have been ingested. Start a scenario or inject a manual event in the Simulator.
+        <section
+          aria-label="Empty state guidance"
+          className="rounded-lg border border-accent/40 bg-surface p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm"
+        >
+          <div className="space-y-1">
+            <h2 className="text-sm font-semibold text-text">
+              No data yet. Run a demo scenario to see compound risk detection.
+            </h2>
+            <p className="text-xs text-sky-200">
+              Pick 2 · Combined zone → Start Scenario → press Step three times
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('/simulator')}
-            className="rounded-md border border-accent/60 bg-accent-bg px-3 py-1.5 text-xs font-semibold text-sky-100 hover:bg-accent-bg/80"
+            className="inline-flex items-center rounded-md border border-sky-300 bg-sky-400 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-300 shadow-sm shadow-sky-500/25 transition-colors shrink-0"
           >
             Open Simulator
           </button>
-        </div>
+        </section>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

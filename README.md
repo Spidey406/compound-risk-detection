@@ -21,6 +21,8 @@ Traditional industrial alarms fire on isolated single-sensor thresholds—noisy 
 
 ## How Detection Works
 
+This is a hybrid of statistical anomaly detection (median/MAD) and explainable safety rules, as the brief allows. There is no black-box model.
+
 The detection engine (`server/src/engine/` and `server/src/services/`) runs purely on event timestamps without wall-clock calls and re-evaluates zones deterministically as telemetry arrives:
 
 1. **Seeded baselines**: Each numeric `(machine_id, signal_type)` stream lazily seeds a baseline of 30 deterministic normal samples around the catalog `typical` and `spread` values (`median = typical`, `MAD = 0.5 × spread`) and retains up to 50 samples by appending only `normal` readings (never `watch`, `anomaly`, or `missing`). Flag signals have no baseline and classify as `anomaly` whenever `value ≠ expected`.
@@ -181,3 +183,7 @@ Every runtime and development dependency declared in [`package.json`](package.js
 - **Node.js 24** (`engines.node: >=24 <25`, MIT) & **Vite** (bundled via `@vitejs/plugin-react` / `@tailwindcss/vite`, MIT).
 - **Icons**: Custom inline SVGs in [`client/src/components/Icons.jsx`](client/src/components/Icons.jsx) and inline SVG favicon in [`client/index.html`](client/index.html) (no external icon library installed).
 - **Fonts**: CSS font stacks in [`client/src/index.css`](client/src/index.css) reference locally installed `"Inter"` (`--font-sans`) and `"JetBrains Mono"` (`--font-mono`) with native system-UI and monospace fallbacks (no external font CDN or font packages loaded).
+
+## License
+
+MIT License — Copyright (c) 2026 NightRaid team: Swapnil Lokhande, Gaurav Wakle, Savinay Pathak, Pranad Bhale. See [`LICENSE`](LICENSE).

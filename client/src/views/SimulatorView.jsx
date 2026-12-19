@@ -251,8 +251,8 @@ export default function SimulatorView({
             </button>
 
             {showStartHint && (
-              <span className="text-xs text-sky-200 whitespace-nowrap">
-                Press Start Scenario to begin.
+              <span className="text-xs text-sky-200">
+                Press Start Scenario to begin. This resets the shared demo data for everyone.
               </span>
             )}
           </div>

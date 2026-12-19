@@ -44,7 +44,18 @@ describe('Compound Risk Monitor client', () => {
     const html = renderToStaticMarkup(<App initialPath="/" initialState={emptyState} />);
     expect(html).toContain('Compound Risk Monitor');
     expect(html).toContain('SIMULATED DATA · SYNTHETIC EVENTS');
-    expect(html).toContain('No data yet');
+    expect(html).toContain('No data yet. Run a demo scenario to see compound risk detection.');
+    expect(html).toContain('Pick 2 · Combined zone → Start Scenario → press Step three times');
+    expect(html).toMatch(/<button[^>]*bg-sky-400[^>]*>Open Simulator<\/button>/);
+
+    const activeHtml = renderToStaticMarkup(<App initialPath="/" initialState={stateCombined} />);
+    expect(activeHtml).not.toContain(
+      'No data yet. Run a demo scenario to see compound risk detection.'
+    );
+    expect(activeHtml).not.toContain(
+      'Pick 2 · Combined zone → Start Scenario → press Step three times'
+    );
+    expect(activeHtml).not.toContain('Open Simulator');
   });
 
   it('renders isolated non-compound conditions and watch readings on Overview', () => {
@@ -258,9 +269,35 @@ describe('Compound Risk Monitor client', () => {
     );
     expect(notStartedHtml).toContain('Start Scenario');
     expect(notStartedHtml).toContain('bg-sky-400');
-    expect(notStartedHtml).toContain('Press Start Scenario to begin.');
+    expect(notStartedHtml).toContain(
+      'Press Start Scenario to begin. This resets the shared demo data for everyone.'
+    );
     expect(notStartedHtml).toMatch(/<button[^>]*disabled=""[^>]*>.*?Step<\/button>/);
     expect(notStartedHtml).toMatch(/<button[^>]*disabled=""[^>]*>.*?Auto-play<\/button>/);
+
+    const otherStartedHtml = renderToStaticMarkup(
+      <SimulatorView
+        asOf="2026-12-10T09:00:00.000Z"
+        ingest={{ accepted: 0, duplicate: 0, late: 0, invalid: 0 }}
+        onRefreshState={() => {}}
+        onNavigate={() => {}}
+        initialScenarios={scenarios}
+        initialSession={{
+          scenario: scenarios[1].name,
+          title: scenarios[1].title,
+          description: scenarios[1].description,
+          base_time: '2026-12-10T09:00:00.000Z',
+          steps: scenarios[1].steps,
+        }}
+      />
+    );
+    expect(otherStartedHtml).toContain('Start Scenario');
+    expect(otherStartedHtml).toContain('bg-sky-400');
+    expect(otherStartedHtml).toContain(
+      'Press Start Scenario to begin. This resets the shared demo data for everyone.'
+    );
+    expect(otherStartedHtml).toMatch(/<button[^>]*disabled=""[^>]*>.*?Step<\/button>/);
+    expect(otherStartedHtml).toMatch(/<button[^>]*disabled=""[^>]*>.*?Auto-play<\/button>/);
 
     const startedHtml = renderToStaticMarkup(
       <SimulatorView
@@ -279,7 +316,11 @@ describe('Compound Risk Monitor client', () => {
       />
     );
     expect(startedHtml).toContain('Restart');
-    expect(startedHtml).not.toContain('Press Start Scenario to begin.');
+    expect(startedHtml).not.toContain(
+      'Press Start Scenario to begin. This resets the shared demo data for everyone.'
+    );
     expect(startedHtml).not.toContain('bg-sky-400');
+    expect(startedHtml).not.toMatch(/<button[^>]*disabled=""[^>]*>.*?Step<\/button>/);
+    expect(startedHtml).not.toMatch(/<button[^>]*disabled=""[^>]*>.*?Auto-play<\/button>/);
   });
 });
